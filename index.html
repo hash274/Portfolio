@@ -697,6 +697,114 @@ html[data-theme="light"] .flames { opacity: .85; }
   color: var(--accent);
 }
 
+/* PRICE CALCULATOR */
+.calc {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(18rem, 1fr);
+  gap: clamp(1.5rem, 3vw, 3rem);
+  align-items: start;
+}
+.calc__lead { color: var(--muted); max-width: 40rem; margin: -1.75rem 0 2.5rem; font-size: 0.9375rem; }
+.calc__step { border-top: 1px solid var(--border); padding: 1.75rem 0; }
+.calc__step[hidden] { display: none; }
+.calc__q {
+  display: flex; align-items: baseline; gap: 0.75rem;
+  font-size: 1.0625rem; font-weight: 700; margin: 0 0 1.125rem;
+}
+.calc__num { font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent); font-weight: 600; }
+
+.calc__types { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+.calc__opt { position: relative; display: block; cursor: pointer; }
+.calc__opt input { position: absolute; opacity: 0; pointer-events: none; }
+.calc__card {
+  display: flex; flex-direction: column; gap: 0.375rem; height: 100%;
+  padding: 1.125rem 1.125rem 1rem; border: 1.5px solid var(--border); border-radius: 0.5rem;
+  background: var(--surface); transition: border-color 0.15s ease, background 0.15s ease;
+}
+.calc__card b { font-size: 0.9875rem; }
+.calc__card span { font-size: 0.8125rem; color: var(--muted); line-height: 1.45; }
+.calc__card em {
+  margin-top: auto; padding-top: 0.5rem; font-style: normal;
+  font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent); font-weight: 600;
+}
+.calc__opt:hover .calc__card { border-color: var(--muted); }
+.calc__opt input:checked + .calc__card { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
+.calc__opt input:focus-visible + .calc__card { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.calc__seg { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+
+.calc__counter { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.calc__stepper {
+  display: inline-flex; align-items: center; border: 1.5px solid var(--border);
+  border-radius: 999px; overflow: hidden; background: var(--surface);
+}
+.calc__stepper button {
+  width: 2.75rem; height: 2.75rem; border: 0; background: transparent; color: var(--text);
+  font-size: 1.25rem; cursor: pointer; font-family: var(--font-head);
+}
+.calc__stepper button:hover { color: var(--accent); }
+.calc__stepper button:disabled { opacity: 0.3; cursor: default; color: var(--text); }
+.calc__stepper output { min-width: 3.25rem; text-align: center; font-family: var(--font-mono); font-weight: 600; }
+.calc__hint { font-size: 0.8125rem; color: var(--muted); margin: 0.75rem 0 0; }
+
+.calc__checks { display: grid; gap: 0.5rem; }
+.calc__check {
+  display: grid; grid-template-columns: 1.25rem 1fr auto; gap: 0.875rem; align-items: start;
+  padding: 0.875rem 1rem; border: 1.5px solid var(--border); border-radius: 0.5rem;
+  background: var(--surface); cursor: pointer; transition: border-color 0.15s ease;
+}
+.calc__check[hidden] { display: none; }
+.calc__check:hover { border-color: var(--muted); }
+.calc__check input { appearance: none; width: 1.25rem; height: 1.25rem; margin: 0.1rem 0 0; border: 1.5px solid var(--muted); border-radius: 0.25rem; display: grid; place-content: center; cursor: pointer; }
+.calc__check input::after { content: ""; width: 0.6rem; height: 0.6rem; background: var(--accent); transform: scale(0); transition: transform 0.12s ease; }
+.calc__check input:checked { border-color: var(--accent); }
+.calc__check input:checked::after { transform: scale(1); }
+.calc__check input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.calc__check:has(input:checked) { border-color: var(--accent); }
+.calc__check b { display: block; font-size: 0.9375rem; }
+.calc__check small { display: block; color: var(--muted); font-size: 0.8125rem; line-height: 1.45; margin-top: 0.125rem; }
+.calc__check em { font-style: normal; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; color: var(--accent); white-space: nowrap; padding-top: 0.15rem; }
+
+.calc__result {
+  position: sticky; top: 5.5rem;
+  border-radius: 0.75rem; padding: 1.75rem 1.5rem 1.5rem;
+  background: radial-gradient(120% 70% at 100% 0%, rgba(255, 61, 26, 0.42) 0%, rgba(255, 61, 26, 0) 60%), #0d0d0d;
+  color: #f5f5f2; overflow: hidden;
+  border: 1px solid #262626;
+}
+
+.calc__result .label { color: #9a9a9a; }
+.calc__total {
+  font-size: clamp(2.5rem, 2rem + 2vw, 3.5rem); font-weight: 800; letter-spacing: -0.03em;
+  line-height: 1; margin: 1rem 0 0.375rem;
+}
+.calc__total small { font-size: 0.4em; color: var(--accent); letter-spacing: 0; margin-left: 0.25rem; }
+.calc__meta { font-family: var(--font-mono); font-size: 0.75rem; color: #b5b0a8; display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
+.calc__lines { list-style: none; padding: 0; margin: 1.5rem 0 0; border-top: 1px solid #2a2a2a; }
+.calc__lines li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.625rem 0; border-bottom: 1px solid #2a2a2a; font-size: 0.8125rem; }
+.calc__lines li span:last-child { font-family: var(--font-mono); white-space: nowrap; color: #f5f5f2; }
+.calc__lines li span:first-child { color: #cfcac2; }
+.calc__pay { font-size: 0.8125rem; color: #cfcac2; margin: 1.25rem 0 0; }
+.calc__pay b { color: #fff; }
+.calc__actions { display: grid; gap: 0.625rem; margin-top: 1.5rem; }
+.calc__actions .btn { text-align: center; }
+.calc__result .btn--primary { background: #f5f5f2; color: #0a0a0a; border-color: #f5f5f2; }
+.calc__result .btn--primary:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.calc__result .btn--ghost { color: #f5f5f2; border-color: #4a4a4a; }
+.calc__result .btn--ghost:hover { border-color: var(--accent); color: var(--accent); }
+.calc__note { font-family: var(--font-mono); font-size: 0.6875rem; color: #8f8a83; margin: 1rem 0 0; line-height: 1.5; }
+
+@media (max-width: 1023px) {
+  .calc { grid-template-columns: 1fr; }
+  .calc__result { position: static; }
+}
+@media (max-width: 720px) {
+  .calc__types, .calc__seg { grid-template-columns: 1fr; }
+  .calc__card em { margin-top: 0.25rem; }
+  .calc__check { grid-template-columns: 1.25rem 1fr; }
+  .calc__check em { grid-column: 2; padding-top: 0; }
+}
+
 /* CONTACT */
 .contact__pitch {
   color: var(--muted);
@@ -883,28 +991,10 @@ html[data-theme="light"] .flames { opacity: .85; }
 
   <!-- SERVICES -->
   <section id="services" class="section container">
-    <h2 class="section__title label" data-i18n="services_title">Чим я можу допомогти</h2>
+    <h2 class="section__title label" data-i18n="services_title">Порахуйте вартість сайту</h2>
 
-    <div class="services__list">
-      <div class="service">
-        <h3 data-i18n="service1_title">Дизайн лендінгу</h3>
-        <span class="service__meta" data-i18n="service1_time">7–14 днів</span>
-        <p data-i18n="service1_desc">Односторінковий сайт із чітким закликом до дії: лендінг продукту, візитка спеціаліста, сторінка події.</p>
-        <span class="service__price" data-service="service1"></span>
-      </div>
-      <div class="service">
-        <h3 data-i18n="service2_title">Веб-дизайн</h3>
-        <span class="service__meta" data-i18n="service2_time">15–25 днів</span>
-        <p data-i18n="service2_desc">Багатосторінковий сайт із розгорнутою структурою й навігацією: корпоративний сайт, портфоліо, інформаційний портал.</p>
-        <span class="service__price" data-service="service2"></span>
-      </div>
-      <div class="service">
-        <h3 data-i18n="service3_title">UX-дослідження та прототипування</h3>
-        <span class="service__meta" data-i18n="service3_time">3–7 днів</span>
-        <p data-i18n="service3_desc">Аналіз користувачів, wireframes, перевірка гіпотез перед розробкою.</p>
-        <span class="service__price" data-service="service3"></span>
-      </div>
-    </div>
+    <p class="calc__lead" id="calc-lead">Оберіть, що вам потрібно, і одразу побачите орієнтовну ціну. Можна зробити скріншот і надіслати мені.</p>
+    <div class="calc" id="calc"></div>
   </section>
 
   <!-- CONTACT -->
@@ -978,7 +1068,7 @@ const translations = {
     midcta_title: "Давайте просто поговоримо про ваш сайт",
     midcta_text: "Розкажіть, що плануєте — відповім з ідеями та орієнтовним бюджетом",
     midcta_cta: "Залишити заявку",
-    services_title: "Чим я можу допомогти",
+    services_title: "Порахуйте вартість сайту",
     service1_title: "Дизайн лендінгу",
     service1_time: "7–14 днів",
     service1_desc: "Односторінковий сайт із чітким закликом до дії: лендінг продукту, візитка спеціаліста, сторінка події.",
@@ -1031,7 +1121,7 @@ const translations = {
     midcta_title: "Let's just talk about your website",
     midcta_text: "Leave a request and I'll get in touch to discuss ideas, budget and timeline.",
     midcta_cta: "Leave a request",
-    services_title: "How I can help",
+    services_title: "Estimate your website",
     service1_title: "Landing page design",
     service1_time: "7–14 days",
     service1_desc: "A single-page site with a clear call to action: a product landing, an expert's page, an event page.",
@@ -1084,7 +1174,7 @@ const translations = {
     midcta_title: "Porozmawiajmy o Twojej stronie",
     midcta_text: "Zostaw zgłoszenie, a skontaktuję się, aby omówić pomysły, budżet i terminy.",
     midcta_cta: "Zostaw zgłoszenie",
-    services_title: "W czym mogę pomóc",
+    services_title: "Policz koszt strony",
     service1_title: "Projekt landing page",
     service1_time: "7–14 dni",
     service1_desc: "Strona jednostronicowa z wyraźnym wezwaniem do działania: landing produktu, wizytówka eksperta, strona wydarzenia.",
@@ -1190,6 +1280,7 @@ function applyLanguage(lang) {
   });
   localStorage.setItem(STORAGE_KEY, lang);
   applyPrices();
+  if (typeof renderCalc === "function") renderCalc();
 }
 
 document.querySelectorAll(".lang-btn").forEach((btn) => {
@@ -1457,5 +1548,246 @@ if (cursorDot && window.matchMedia("(pointer: fine)").matches) {
 </script>
 <script src="flames.js" defer></script>
 <script src="drag.js" defer></script>
+<script>
+// ===== PRICE CALCULATOR =====
+// Edit prices here. RATE is USD per hour; every other number below is hours of work.
+const CALC = {
+  RATE: 10,
+  HOURS_PER_DAY: 4,
+  types: {
+    landing: { design: 21, full: 35 },
+    multi:   { design: 50, full: 85, extraPage: { design: 6, full: 10 }, basePages: 5, maxPages: 15 },
+    shop:    { design: 33, full: 60 }
+  },
+  // hours per add-on: a number, or { landing, multi, shop }; "full" = only with development
+  addons: [
+    { id: "copy",  hours: { landing: 6, multi: 12, shop: 8 } },
+    { id: "ai",    hours: 4 },
+    { id: "lang",  hours: { landing: 8, multi: 14, shop: 10 }, full: true },
+    { id: "seo",   hours: 6, full: true },
+    { id: "cms",   hours: { landing: 5, multi: 7 }, full: true },
+    { id: "rush",  percent: 25 }
+  ],
+  products: { step: 10, max: 500, readyHours: 0.25, rawHours: 0.6 }
+};
+
+const CALC_T = {
+  uk: {
+    lead: "Оберіть, що вам потрібно, і одразу побачите орієнтовну ціну. Можна зробити скріншот і надіслати мені.",
+    q1: "Що вам потрібно?", q2: "Що саме зробити?", q3pages: "Скільки сторінок?", q3products: "Скільки товарів додати в магазин?", q4: "Щось ще?",
+    landing: "Лендінг", landing_d: "Одна сторінка: продукт, послуга, подія або візитка.",
+    multi: "Сайт на кілька сторінок", multi_d: "Сайт компанії: головна, послуги, про нас, роботи, контакти.",
+    shop: "Інтернет-магазин", shop_d: "Магазин на Shopify: каталог, сторінки товарів, кошик і оплата.",
+    from: "від",
+    design: "Тільки дизайн", design_d: "Макет у Figma для комп’ютера й телефона. Далі сайт збирає ваш розробник.",
+    full: "Дизайн + готовий сайт", full_d: "Дизайн, верстка, налаштування домену й запуск. Ви отримуєте робочий сайт.",
+    shop_full_d: "Дизайн і налаштування теми Shopify. Магазин готовий приймати замовлення.",
+    pages: "стор.", pages_hint: "5 сторінок уже в ціні. Кожна наступна — додатково.",
+    products: "товарів", products_hint: "Можна пропустити, якщо товари додаватимете самі.",
+    raw: "У мене немає готових фото й описів", raw_d: "Оброблю ваші фото з телефона й напишу описи товарів.",
+    copy: "Тексти для сайту", copy_d: "Напишу тексти за вашою розповіддю про бізнес.",
+    ai: "Зображення для сайту", ai_d: "5–8 унікальних картинок у стилі сайту, створених за допомогою ШІ.",
+    lang: "Друга мова сайту", lang_d: "Перемикач мов і друга версія сторінок. Переклад даєте ви.",
+    seo: "Налаштування для Google", seo_d: "Щоб сайт швидше знаходили в пошуку: карта сайту, описи, швидкість.",
+    cms: "Редагувати сайт самостійно", cms_d: "Проста адмінка: міняйте тексти й фото без програміста.",
+    rush: "Терміново", rush_d: "Зроблю приблизно на третину швидше.",
+    total: "Орієнтовна вартість", hours: "год роботи", days: "роб. днів", weeks: "тиж.",
+    base: { landing: "Лендінг", multi: "Сайт до 5 сторінок", shop: "Інтернет-магазин" },
+    extraPages: "Додаткові сторінки", productsLine: "Товари",
+    pay_small: "<b>50%</b> передоплата, <b>50%</b> перед запуском.",
+    pay_big: "<b>40%</b> передоплата, <b>30%</b> після дизайну, <b>30%</b> перед запуском.",
+    discuss: "Обговорити цей проєкт", copied: "Скопійовано ✓", copy_btn: "Скопіювати розрахунок",
+    note: "Ціна орієнтовна. Точну суму й термін погодимо після короткої розмови. Домен і платні сервіси (Shopify тощо) оплачуються окремо. 14 днів безкоштовних виправлень після запуску.",
+    msg: "Привіт! Порахував(-ла) проєкт на сайті:"
+  },
+  en: {
+    lead: "Pick what you need and see an estimated price right away. You can take a screenshot and send it to me.",
+    q1: "What do you need?", q2: "What should I do?", q3pages: "How many pages?", q3products: "How many products to add to the store?", q4: "Anything else?",
+    landing: "Landing page", landing_d: "One page: a product, service, event or personal page.",
+    multi: "Multi-page website", multi_d: "A company site: home, services, about, work, contacts.",
+    shop: "Online store", shop_d: "A Shopify store: catalog, product pages, cart and checkout.",
+    from: "from",
+    design: "Design only", design_d: "A Figma design for desktop and mobile. Your developer builds the site.",
+    full: "Design + ready website", full_d: "Design, coding, domain setup and launch. You get a working website.",
+    shop_full_d: "Design and Shopify theme setup. The store is ready to take orders.",
+    pages: "pages", pages_hint: "5 pages are included. Each extra page is added to the price.",
+    products: "products", products_hint: "Skip this if you will add products yourself.",
+    raw: "I don't have ready photos and descriptions", raw_d: "I'll edit your phone photos and write the product descriptions.",
+    copy: "Website text", copy_d: "I'll write the text based on what you tell me about your business.",
+    ai: "Images for the site", ai_d: "5–8 unique AI-made images in the style of your site.",
+    lang: "Second language", lang_d: "A language switcher and a second version of the pages. You provide the translation.",
+    seo: "Google setup", seo_d: "Helps people find the site in search: sitemap, descriptions, speed.",
+    cms: "Edit the site yourself", cms_d: "A simple admin panel: change text and photos without a developer.",
+    rush: "Rush", rush_d: "Done about a third faster.",
+    total: "Estimated price", hours: "hours of work", days: "working days", weeks: "weeks",
+    base: { landing: "Landing page", multi: "Website up to 5 pages", shop: "Online store" },
+    extraPages: "Extra pages", productsLine: "Products",
+    pay_small: "<b>50%</b> upfront, <b>50%</b> before launch.",
+    pay_big: "<b>40%</b> upfront, <b>30%</b> after design, <b>30%</b> before launch.",
+    discuss: "Discuss this project", copied: "Copied ✓", copy_btn: "Copy the estimate",
+    note: "This is an estimate. We agree on the exact price and deadline after a short call. Domain and paid services (Shopify, etc.) are paid separately. 14 days of free fixes after launch.",
+    msg: "Hi! I estimated a project on your site:"
+  },
+  pl: {
+    lead: "Wybierz, czego potrzebujesz, i od razu zobacz orientacyjną cenę. Możesz zrobić zrzut ekranu i wysłać go do mnie.",
+    q1: "Czego potrzebujesz?", q2: "Co dokładnie zrobić?", q3pages: "Ile podstron?", q3products: "Ile produktów dodać do sklepu?", q4: "Coś jeszcze?",
+    landing: "Landing page", landing_d: "Jedna strona: produkt, usługa, wydarzenie lub wizytówka.",
+    multi: "Strona z kilkoma podstronami", multi_d: "Strona firmy: główna, usługi, o nas, realizacje, kontakt.",
+    shop: "Sklep internetowy", shop_d: "Sklep na Shopify: katalog, strony produktów, koszyk i płatność.",
+    from: "od",
+    design: "Tylko projekt", design_d: "Projekt w Figmie na komputer i telefon. Stronę buduje Twój programista.",
+    full: "Projekt + gotowa strona", full_d: "Projekt, kodowanie, podpięcie domeny i start. Dostajesz działającą stronę.",
+    shop_full_d: "Projekt i konfiguracja motywu Shopify. Sklep gotowy na zamówienia.",
+    pages: "podstr.", pages_hint: "5 podstron jest w cenie. Każda kolejna jest płatna dodatkowo.",
+    products: "produktów", products_hint: "Pomiń, jeśli dodasz produkty sam.",
+    raw: "Nie mam gotowych zdjęć i opisów", raw_d: "Obrobię zdjęcia z telefonu i napiszę opisy produktów.",
+    copy: "Teksty na stronę", copy_d: "Napiszę teksty na podstawie tego, co opowiesz o firmie.",
+    ai: "Grafiki na stronę", ai_d: "5–8 unikalnych grafik w stylu strony, stworzonych z pomocą AI.",
+    lang: "Druga wersja językowa", lang_d: "Przełącznik języków i druga wersja podstron. Tłumaczenie dostarczasz Ty.",
+    seo: "Ustawienia pod Google", seo_d: "Żeby strona była łatwiej znajdowana: mapa strony, opisy, szybkość.",
+    cms: "Samodzielna edycja strony", cms_d: "Prosty panel: zmieniaj teksty i zdjęcia bez programisty.",
+    rush: "Pilne", rush_d: "Zrobię to mniej więcej o jedną trzecią szybciej.",
+    total: "Orientacyjna cena", hours: "godz. pracy", days: "dni robocze", weeks: "tyg.",
+    base: { landing: "Landing page", multi: "Strona do 5 podstron", shop: "Sklep internetowy" },
+    extraPages: "Dodatkowe podstrony", productsLine: "Produkty",
+    pay_small: "<b>50%</b> zaliczki, <b>50%</b> przed startem.",
+    pay_big: "<b>40%</b> zaliczki, <b>30%</b> po projekcie, <b>30%</b> przed startem.",
+    discuss: "Omówmy ten projekt", copied: "Skopiowano ✓", copy_btn: "Skopiuj wycenę",
+    note: "Cena orientacyjna. Dokładną kwotę i termin ustalimy po krótkiej rozmowie. Domena i płatne usługi (Shopify itp.) są płatne osobno. 14 dni bezpłatnych poprawek po starcie.",
+    msg: "Cześć! Wyceniłem(-am) projekt na Twojej stronie:"
+  }
+};
+
+const calcState = { type: "landing", mode: "full", pages: 5, products: 0, raw: false, addons: {} };
+
+function calcHours(h, type) { return typeof h === "number" ? h : (h[type] || 0); }
+const money = (usd) => "$" + Math.round(usd).toLocaleString("en-US");
+
+function calcCompute() {
+  const s = calcState, t = CALC.types[s.type], lines = [];
+  const T = CALC_T[currentLang] || CALC_T.uk;
+  let hours = t[s.mode];
+  lines.push([T.base[s.type], hours]);
+  if (s.type === "multi" && s.pages > t.basePages) {
+    const h = (s.pages - t.basePages) * t.extraPage[s.mode];
+    hours += h; lines.push([`${T.extraPages}: ${s.pages - t.basePages}`, h]);
+  }
+  if (s.type === "shop" && s.mode === "full" && s.products > 0) {
+    const h = s.products * (s.raw ? CALC.products.rawHours : CALC.products.readyHours);
+    hours += h; lines.push([`${T.productsLine}: ${s.products}`, h]);
+  }
+  let rush = false;
+  CALC.addons.forEach((a) => {
+    if (!s.addons[a.id] || !calcAddonVisible(a)) return;
+    if (a.percent) { rush = a.percent; return; }
+    const h = calcHours(a.hours, s.type); hours += h; lines.push([T[a.id], h]);
+  });
+  // each line is rounded to whole dollars, so the lines always add up to the total
+  lines.forEach((l) => { l[1] = Math.round(l[1] * CALC.RATE); });
+  let price = lines.reduce((sum, l) => sum + l[1], 0);
+  if (rush) { const extra = Math.round(price * rush / 100); lines.push([`${T.rush} +${rush}%`, extra]); price += extra; }
+  let days = Math.ceil(hours / CALC.HOURS_PER_DAY);
+  if (rush) days = Math.ceil(days * 0.67);
+  return { hours: Math.round(hours), price, days, lines };
+}
+
+function calcAddonVisible(a) {
+  if (a.full && calcState.mode !== "full") return false;
+  if (typeof a.hours === "object" && !(calcState.type in a.hours)) return false;
+  return true;
+}
+
+function renderCalc() {
+  const root = document.getElementById("calc");
+  if (!root) return;
+  const T = CALC_T[currentLang] || CALC_T.uk;
+  const s = calcState, types = ["landing", "multi", "shop"];
+  const lead = document.getElementById("calc-lead");
+  if (lead) lead.textContent = T.lead;
+  const fromPrice = (k) => money(Math.round(CALC.types[k].design * CALC.RATE / 10) * 10);
+  const card = (name, value, checked, title, desc, extra = "") =>
+    `<label class="calc__opt"><input type="radio" name="${name}" value="${value}" ${checked ? "checked" : ""}>
+      <span class="calc__card"><b>${title}</b><span>${desc}</span>${extra}</span></label>`;
+  const stepper = (key, val, min, max, unit) =>
+    `<div class="calc__stepper"><button type="button" data-step="${key}" data-dir="-1" ${val <= min ? "disabled" : ""} aria-label="−">−</button>
+      <output>${val} ${unit}</output><button type="button" data-step="${key}" data-dir="1" ${val >= max ? "disabled" : ""} aria-label="+">+</button></div>`;
+  const r = calcCompute();
+  const addonPrice = (a) => a.percent ? `+${a.percent}%` : "+" + money(calcHours(a.hours, s.type) * CALC.RATE);
+
+  root.innerHTML = `
+  <div class="calc__form">
+    <div class="calc__step"><p class="calc__q"><span class="calc__num">01</span>${T.q1}</p>
+      <div class="calc__types">${types.map((k) => card("calc-type", k, s.type === k, T[k], T[k + "_d"], `<em>${T.from} ${fromPrice(k)}</em>`)).join("")}</div></div>
+    <div class="calc__step"><p class="calc__q"><span class="calc__num">02</span>${T.q2}</p>
+      <div class="calc__seg">${card("calc-mode", "design", s.mode === "design", T.design, T.design_d)}${card("calc-mode", "full", s.mode === "full", T.full, s.type === "shop" ? T.shop_full_d : T.full_d)}</div></div>
+    <div class="calc__step" ${s.type === "multi" ? "" : "hidden"}><p class="calc__q"><span class="calc__num">03</span>${T.q3pages}</p>
+      <div class="calc__counter">${stepper("pages", s.pages, CALC.types.multi.basePages, CALC.types.multi.maxPages, T.pages)}</div>
+      <p class="calc__hint">${T.pages_hint} (+${money(CALC.types.multi.extraPage[s.mode] * CALC.RATE)})</p></div>
+    <div class="calc__step" ${s.type === "shop" && s.mode === "full" ? "" : "hidden"}><p class="calc__q"><span class="calc__num">03</span>${T.q3products}</p>
+      <div class="calc__counter">${stepper("products", s.products, 0, CALC.products.max, T.products)}</div>
+      <p class="calc__hint">${T.products_hint}</p>
+      <div class="calc__checks" style="margin-top:1rem"><label class="calc__check"><input type="checkbox" data-raw ${s.raw ? "checked" : ""}>
+        <span><b>${T.raw}</b><small>${T.raw_d}</small></span><em></em></label></div></div>
+    <div class="calc__step"><p class="calc__q"><span class="calc__num">${s.type === "landing" || (s.type === "shop" && s.mode !== "full") ? "03" : "04"}</span>${T.q4}</p>
+      <div class="calc__checks">${CALC.addons.map((a) => `<label class="calc__check" ${calcAddonVisible(a) ? "" : "hidden"}>
+        <input type="checkbox" data-addon="${a.id}" ${s.addons[a.id] ? "checked" : ""}>
+        <span><b>${T[a.id]}</b><small>${T[a.id + "_d"]}</small></span><em>${addonPrice(a)}</em></label>`).join("")}</div></div>
+  </div>
+  <aside class="calc__result" aria-live="polite">
+    <p class="label">${T.total}</p>
+    <p class="calc__total">${money(r.price)}<small>USD</small></p>
+    <p class="calc__meta"><span>≈ ${r.hours} ${T.hours}</span><span>≈ ${r.days > 20 ? Math.ceil(r.days / 5) + " " + T.weeks : r.days + " " + T.days}</span></p>
+    <ul class="calc__lines">${r.lines.map(([n, h]) => `<li><span>${n}</span><span>${money(h)}</span></li>`).join("")}</ul>
+    <p class="calc__pay">${r.price > 500 ? T.pay_big : T.pay_small}</p>
+    <div class="calc__actions">
+      <a href="#contact" class="btn btn--primary" id="calc-discuss">${T.discuss}</a>
+      <button type="button" class="btn btn--ghost" id="calc-copy">${T.copy_btn}</button>
+    </div>
+    <p class="calc__note">${T.note}</p>
+  </aside>`;
+}
+
+function calcSummary() {
+  const T = CALC_T[currentLang] || CALC_T.uk, r = calcCompute();
+  return [T.msg, ...r.lines.map(([n, usd]) => `• ${n} — ${money(usd)}`),
+    `${T.total}: ${money(r.price)} (≈ ${r.days} ${T.days})`].join("\n");
+}
+
+(function initCalc() {
+  const root = document.getElementById("calc");
+  if (!root) return;
+  root.addEventListener("change", (e) => {
+    const el = e.target;
+    if (el.name === "calc-type") { calcState.type = el.value; }
+    else if (el.name === "calc-mode") { calcState.mode = el.value; }
+    else if (el.dataset.addon) { calcState.addons[el.dataset.addon] = el.checked; }
+    else if ("raw" in el.dataset) { calcState.raw = el.checked; }
+    else return;
+    renderCalc();
+  });
+  root.addEventListener("click", (e) => {
+    const step = e.target.closest("[data-step]");
+    if (step) {
+      const key = step.dataset.step, dir = +step.dataset.dir;
+      if (key === "pages") calcState.pages = Math.min(CALC.types.multi.maxPages, Math.max(CALC.types.multi.basePages, calcState.pages + dir));
+      if (key === "products") calcState.products = Math.min(CALC.products.max, Math.max(0, calcState.products + dir * CALC.products.step));
+      renderCalc();
+      return;
+    }
+    if (e.target.id === "calc-discuss") {
+      const msg = document.querySelector('#contact-form textarea[name="message"]');
+      if (msg) msg.value = calcSummary();
+    }
+    if (e.target.id === "calc-copy") {
+      const btn = e.target, T = CALC_T[currentLang] || CALC_T.uk;
+      navigator.clipboard?.writeText(calcSummary()).then(() => {
+        btn.textContent = T.copied;
+        setTimeout(() => { btn.textContent = T.copy_btn; }, 1800);
+      });
+    }
+  });
+  renderCalc();
+})();
+</script>
 </body>
 </html>
