@@ -30,7 +30,8 @@
       "currency": "",
       "image": "sixbass.webp",
       "imageFull": "sixbass.webp",
-      "url": "https://dotcomfast.github.io/Six-bass/"
+      "url": "https://dotcomfast.github.io/Six-bass/?lang=en",
+      "url_uk": "https://dotcomfast.github.io/Six-bass/?lang=uk"
     },
     {
       "id": "case4",
@@ -40,7 +41,8 @@
       "currency": "",
       "image": "lepetit.webp",
       "imageFull": "lepetit.webp",
-      "url": "https://dotcomfast.github.io/Le-Petit-V-u/"
+      "url": "https://dotcomfast.github.io/Le-Petit-V-u/?lang=en",
+      "url_uk": "https://dotcomfast.github.io/Le-Petit-V-u/?lang=uk"
     },
     {
       "id": "case5",
