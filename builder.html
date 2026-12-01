@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="uk" data-theme="dark">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -230,8 +230,8 @@ const I18N = {
     keys:"<b>Shift</b> + przeciągnij — proporcje / kąt 15°<br><b>Del</b> — usuń<br><b>Ctrl+D</b> — duplikuj<br><b>Ctrl+C / V</b> — kopiuj / wklej<br><b>Ctrl+Z</b> — cofnij<br><b>↑↓←→</b> — przesuń (Shift ×10)<br><b>[ ]</b> — do tyłu / do przodu<br><b>Ctrl + kółko</b> — powiększenie",
     ex: { kicker:"STUDIO PROJEKTOWE · KIJÓW", h1:"Strony,\nktóre sprzedają", p:"Zbuduj prototyp w minutę: kształty, tekst, przyciski i zdjęcia — wszystko można edytować.", btn:"Zamów projekt", btn2:"Portfolio" } },
 };
-let lang = localStorage.getItem("bf-lang") || "uk";
-if (!I18N[lang]) lang = "uk";
+let lang = localStorage.getItem("bf-lang") || "en";
+if (!I18N[lang]) lang = "en";
 const T = (k) => I18N[lang][k] ?? I18N.uk[k] ?? k;
 
 function applyLang() {

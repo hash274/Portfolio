@@ -1,0 +1,16 @@
+{
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/uk",
+      "destination": "/ua",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/(en|ua|pl)",
+      "destination": "/index.html"
+    }
+  ]
+}

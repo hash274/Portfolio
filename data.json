@@ -8,7 +8,8 @@
       "currency": "",
       "image": "voltera.webp",
       "imageFull": "voltera.webp",
-      "url": "https://dotcomfast.github.io/Voltera/"
+      "url": "https://dotcomfast.github.io/Voltera/?lang=en",
+      "url_uk": "https://dotcomfast.github.io/Voltera/?lang=uk"
     },
     {
       "id": "case2",
@@ -18,7 +19,8 @@
       "currency": "",
       "image": "strum.webp",
       "imageFull": "strum.webp",
-      "url": "https://dotcomfast.github.io/Strum-energy/"
+      "url": "https://dotcomfast.github.io/Strum-energy/en/",
+      "url_uk": "https://dotcomfast.github.io/Strum-energy/"
     },
     {
       "id": "case3",
@@ -48,7 +50,8 @@
       "currency": "",
       "image": "korval.webp",
       "imageFull": "korval.webp",
-      "url": "https://dotcomfast.github.io/Korval.new/"
+      "url": "https://dotcomfast.github.io/Korval.new/?lang=en",
+      "url_pl": "https://dotcomfast.github.io/Korval.new/?lang=pl"
     }
   ],
   "services": [

@@ -47,6 +47,9 @@ collections:
               - { label: "Валюта", name: "currency", widget: "string", default: "$" }
               - { label: "Фото (обкладинка)", name: "image", widget: "image" }
               - { label: "Фото (повний розмір у модалці)", name: "imageFull", widget: "image", required: false }
+              - { label: "Посилання на сайт (англійська або єдина версія)", name: "url", widget: "string", required: false }
+              - { label: "Посилання на українську версію (якщо є)", name: "url_uk", widget: "string", required: false }
+              - { label: "Посилання на польську версію (якщо є)", name: "url_pl", widget: "string", required: false }
           - label: "Ціни послуг"
             name: "services"
             widget: "list"

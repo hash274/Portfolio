@@ -18,7 +18,7 @@
     pl: { on: "✥ Przesuń elementy", off: "Zakończ przesuwanie", reset: "Resetuj",
           hint: "Przeciągaj zdjęcia i przyciski · Shift — cały blok · Esc — wyjście" },
   };
-  const t = () => TEXT[document.documentElement.lang] || TEXT.uk;
+  const t = () => TEXT[document.documentElement.lang] || TEXT.en;
 
   // Never movable: the header and everything in it.
   const FIXED = "header, .header";
