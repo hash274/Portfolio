@@ -443,6 +443,12 @@ html[data-theme="light"] .flames { opacity: .85; }
   text-transform: none;
   pointer-events: none;
 }
+html[lang="en"] .case__cover.case__open::after { content: "Open"; }
+html[lang="pl"] .case__cover.case__open::after { content: "Otwórz"; }
+/* Sites that cannot be shown inside the window (e.g. Shopify) open in a new tab */
+.case__cover.case__open[data-new-tab]::after { content: "Відкрити сайт ↗"; }
+html[lang="en"] .case__cover.case__open[data-new-tab]::after { content: "Open site ↗"; }
+html[lang="pl"] .case__cover.case__open[data-new-tab]::after { content: "Otwórz stronę ↗"; }
 
 .case__description-open:hover { color: var(--accent); }
 
@@ -1057,6 +1063,8 @@ const translations = {
     case4_tags: "/UI-UX/РЕДИЗАЙН/FIGMA/",
     case5_title: "Лендінг фінтех-стартапу",
     case5_tags: "/UI-UX/FIGMA/HTML/",
+    case6_title: "Редизайн інтернет-магазину парфумерії",
+    case6_tags: "/UI-UX/SHOPIFY/РЕДИЗАЙН/",
     midcta_title: "Давайте просто поговоримо про ваш сайт",
     midcta_text: "Розкажіть, що плануєте — відповім з ідеями та орієнтовним бюджетом",
     midcta_cta: "Залишити заявку",
@@ -1110,6 +1118,8 @@ const translations = {
     case4_tags: "/UI-UX/REDESIGN/FIGMA/",
     case5_title: "Fintech startup landing page",
     case5_tags: "/UI-UX/FIGMA/HTML/",
+    case6_title: "Perfume store redesign",
+    case6_tags: "/UI-UX/SHOPIFY/REDESIGN/",
     midcta_title: "Let's just talk about your website",
     midcta_text: "Leave a request and I'll get in touch to discuss ideas, budget and timeline.",
     midcta_cta: "Leave a request",
@@ -1163,6 +1173,8 @@ const translations = {
     case4_tags: "/UI-UX/REDESIGN/FIGMA/",
     case5_title: "Landing page startupu fintech",
     case5_tags: "/UI-UX/FIGMA/HTML/",
+    case6_title: "Redesign sklepu z perfumami",
+    case6_tags: "/UI-UX/SHOPIFY/REDESIGN/",
     midcta_title: "Porozmawiajmy o Twojej stronie",
     midcta_text: "Zostaw zgłoszenie, a skontaktuję się, aby omówić pomysły, budżet i terminy.",
     midcta_cta: "Zostaw zgłoszenie",
@@ -1225,6 +1237,7 @@ function renderPortfolioCards(items) {
     if (item.url) cover.dataset.url = item.url;
     if (item.url_uk) cover.dataset.urlUk = item.url_uk;
     if (item.url_pl) cover.dataset.urlPl = item.url_pl;
+    if (item.newTab) cover.dataset.newTab = "1";
 
     const img = document.createElement("img");
     img.src = item.image || "";
@@ -1337,6 +1350,10 @@ document.addEventListener("click", (event) => {
   const previewImage = cover.querySelector("img");
   // Open the case in the visitor's language when that version exists, otherwise the English/only one.
   const siteUrl = (currentLang === "uk" && cover.dataset.urlUk) || (currentLang === "pl" && cover.dataset.urlPl) || cover.dataset.url;
+  if (siteUrl && cover.dataset.newTab) {
+    window.open(siteUrl, "_blank", "noopener");
+    return;
+  }
   caseModal.classList.toggle("case-modal--site", Boolean(siteUrl));
   caseZoomIn.style.display = siteUrl ? "none" : "";
   caseZoomOut.style.display = siteUrl ? "none" : "";

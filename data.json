@@ -1,9 +1,20 @@
 {
   "portfolio": [
     {
+      "id": "case6",
+      "title": "Редизайн інтернет-магазину парфумерії",
+      "description": "/UI-UX/SHOPIFY/REDESIGN/Maison-of-Niche",
+      "price": null,
+      "currency": "",
+      "image": "maisonofniche.webp",
+      "imageFull": "maisonofniche.webp",
+      "url": "https://maisonofniche.com/",
+      "newTab": true
+    },
+    {
       "id": "case1",
       "title": "Лендінг для стартапу",
-      "description": "/UI-UX/FIGMA/ЛЕНДІНГ/",
+      "description": "/UI-UX/FIGMA/HTML/Voltera",
       "price": null,
       "currency": "",
       "image": "voltera.webp",

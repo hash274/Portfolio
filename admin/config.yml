@@ -50,6 +50,7 @@ collections:
               - { label: "Посилання на сайт (англійська або єдина версія)", name: "url", widget: "string", required: false }
               - { label: "Посилання на українську версію (якщо є)", name: "url_uk", widget: "string", required: false }
               - { label: "Посилання на польську версію (якщо є)", name: "url_pl", widget: "string", required: false }
+              - { label: "Відкривати в новій вкладці (для сайтів, які не показуються у вікні, напр. Shopify)", name: "newTab", widget: "boolean", required: false, default: false }
           - label: "Ціни послуг"
             name: "services"
             widget: "list"
