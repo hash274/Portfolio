@@ -428,7 +428,7 @@ html[data-theme="light"] .flames { opacity: .85; }
 }
 
 .case__cover.case__open::after {
-  content: "Відкрити";
+  content: "Відкрити ↗";
   position: absolute;
   right: 0.75rem;
   bottom: 0.75rem;
@@ -443,12 +443,8 @@ html[data-theme="light"] .flames { opacity: .85; }
   text-transform: none;
   pointer-events: none;
 }
-html[lang="en"] .case__cover.case__open::after { content: "Open"; }
-html[lang="pl"] .case__cover.case__open::after { content: "Otwórz"; }
-/* Sites that cannot be shown inside the window (e.g. Shopify) open in a new tab */
-.case__cover.case__open[data-new-tab]::after { content: "Відкрити сайт ↗"; }
-html[lang="en"] .case__cover.case__open[data-new-tab]::after { content: "Open site ↗"; }
-html[lang="pl"] .case__cover.case__open[data-new-tab]::after { content: "Otwórz stronę ↗"; }
+html[lang="en"] .case__cover.case__open::after { content: "Open ↗"; }
+html[lang="pl"] .case__cover.case__open::after { content: "Otwórz ↗"; }
 
 .case__description-open:hover { color: var(--accent); }
 
