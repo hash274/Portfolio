@@ -20,6 +20,20 @@
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="description" content="Bohdan Fastovets — UI/UX designer. I create websites that turn visitors into clients: landing pages, company websites, online stores and UX research.">
+<link rel="canonical" href="https://www.bohdan-designer.site/en">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bohdan Fastovets">
+<meta property="og:title" content="Bohdan Fastovets — UI/UX Designer">
+<meta property="og:description" content="Websites that turn visitors into clients: landing pages, company websites, online stores and UX research.">
+<meta property="og:url" content="https://www.bohdan-designer.site/en">
+<meta property="og:image" content="https://www.bohdan-designer.site/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Bohdan Fastovets","alternateName":"Богдан Фастовець","jobTitle":"UI/UX Designer","url":"https://www.bohdan-designer.site/","image":"https://www.bohdan-designer.site/avatar.png","address":{"@type":"PostalAddress","addressLocality":"Kyiv","addressCountry":"UA"},"sameAs":["https://www.instagram.com/bohdan_fastovets/","https://www.linkedin.com/in/bohdanfastovets"],"knowsAbout":["UI design","UX design","Web design","Figma","Landing pages","Shopify"]}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -1286,6 +1300,19 @@ function applyLanguage(lang) {
     if (dict[key]) el.textContent = dict[key];
   });
   document.documentElement.lang = lang;
+  const SEO = {
+    en: ["Bohdan Fastovets — UI/UX Designer", "Bohdan Fastovets — UI/UX designer. I create websites that turn visitors into clients: landing pages, company websites, online stores and UX research."],
+    uk: ["Богдан Фастовець — UI/UX дизайнер", "Богдан Фастовець — UI/UX дизайнер. Створюю сайти, які перетворюють відвідувачів на клієнтів: лендинги, корпоративні сайти, інтернет-магазини та UX-дослідження."],
+    pl: ["Bohdan Fastovets — projektant UI/UX", "Bohdan Fastovets — projektant UI/UX. Tworzę strony, które zamieniają odwiedzających w klientów: landing page, strony firmowe, sklepy internetowe i badania UX."]
+  };
+  const seo = SEO[lang] || SEO.en;
+  const seoUrl = "https://www.bohdan-designer.site/" + PATH_BY_LANG[lang];
+  document.title = seo[0];
+  const setMeta = (sel, val) => { const m = document.querySelector(sel); if (m) m.setAttribute("content", val); };
+  setMeta('meta[name="description"]', seo[1]);
+  setMeta('meta[property="og:title"]', seo[0]);
+  setMeta('meta[property="og:url"]', seoUrl);
+  const canon = document.querySelector('link[rel="canonical"]'); if (canon) canon.href = seoUrl;
   document.querySelectorAll(".lang-btn").forEach((btn) => {
     btn.classList.toggle("is-active", btn.dataset.lang === lang);
   });
